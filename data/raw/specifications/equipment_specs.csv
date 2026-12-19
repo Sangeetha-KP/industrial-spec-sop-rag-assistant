@@ -1,0 +1,8 @@
+part_number,component,equipment_type,rated_pressure_bar,max_flow_lpm,material,inspection_interval_days,maintenance_sop,notes
+VALVE-B12,Hydraulic Control Valve,Hydraulic System,180,45,Stainless Steel,30,SOP-HYD-001,Training example for hydraulic flow control
+PUMP-C07,Hydraulic Gear Pump,Hydraulic System,220,60,Cast Iron,60,SOP-HYD-002,Training example for hydraulic fluid circulation
+MOTOR-A15,Electric Drive Motor,Electrical System,0,0,Aluminium Alloy,90,SOP-ELC-001,Training example for motor inspection
+FILTER-D03,Hydraulic Oil Filter,Filtration System,150,35,Carbon Steel,30,SOP-FLT-001,Training example for oil filtration
+CYLINDER-E21,Hydraulic Cylinder,Hydraulic System,200,50,Alloy Steel,45,SOP-HYD-003,Training example for linear movement
+SENSOR-F09,Pressure Sensor,Monitoring System,250,0,Brass,60,SOP-SEN-001,Training example for pressure monitoring
+GEARBOX-G14,Industrial Gearbox,Transmission System,0,0,Ductile Iron,90,SOP-MEC-001,Training example for mechanical transmission

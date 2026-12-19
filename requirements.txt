@@ -1,0 +1,14 @@
+pymupdf
+docling
+pandas
+openpyxl
+sentence-transformers
+faiss-cpu
+rank-bm25
+groq
+google-genai
+streamlit
+ragas
+datasets
+python-dotenv
+pytest

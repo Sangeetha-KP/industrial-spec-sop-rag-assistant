@@ -1,0 +1,246 @@
+{
+  "dataset_name": "Industrial Spec and SOP RAG Golden Evaluation",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "Q001",
+      "category": "part_lookup",
+      "question": "What is the example pressure rating of VALVE-B12?",
+      "reference_answer": "180 bar.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q002",
+      "category": "part_lookup",
+      "question": "What material is used for PUMP-C07?",
+      "reference_answer": "Cast Iron.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q003",
+      "category": "part_lookup",
+      "question": "What is the inspection interval for MOTOR-A15?",
+      "reference_answer": "90 days.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q004",
+      "category": "part_lookup",
+      "question": "Which SOP is associated with FILTER-D03?",
+      "reference_answer": "SOP-FLT-001.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q005",
+      "category": "part_lookup",
+      "question": "What is the maximum example flow for CYLINDER-E21?",
+      "reference_answer": "50 LPM.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q006",
+      "category": "part_lookup",
+      "question": "Which equipment type does SENSOR-F09 belong to?",
+      "reference_answer": "Monitoring System.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q007",
+      "category": "part_lookup",
+      "question": "What is the material of GEARBOX-G14?",
+      "reference_answer": "Ductile Iron.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q008",
+      "category": "part_lookup",
+      "question": "What is the example pressure rating of PUMP-C07?",
+      "reference_answer": "220 bar.",
+      "source": "equipment_specs.csv",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q009",
+      "category": "part_lookup",
+      "question": "What is the function of VALVE-B12?",
+      "reference_answer": "It controls hydraulic fluid flow.",
+      "source": "hydraulic_system_reference.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q010",
+      "category": "part_lookup",
+      "question": "Which SOP is associated with SENSOR-F09?",
+      "reference_answer": "SOP-SEN-001.",
+      "source": "hydraulic_system_reference.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q011",
+      "category": "sop",
+      "question": "Who should perform electrical work on or near energized electrical parts?",
+      "reference_answer": "Only qualified employees who have the necessary training, knowledge, and skills.",
+      "source": "electrical_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q012",
+      "category": "sop",
+      "question": "What should qualified employees do to electrical circuits before work whenever feasible?",
+      "reference_answer": "De-energize the circuits before beginning work.",
+      "source": "electrical_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q013",
+      "category": "sop",
+      "question": "How can workers verify that a de-energized electrical circuit has no voltage?",
+      "reference_answer": "A qualified employee should use a voltage tester to check for remaining voltage, including back feed or induced voltage.",
+      "source": "electrical_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q014",
+      "category": "sop",
+      "question": "What are three protective approaches used to prevent trench cave-ins?",
+      "reference_answer": "Sloping or benching, shoring, and shielding.",
+      "source": "excavation_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q015",
+      "category": "sop",
+      "question": "Who should inspect an excavation and its protective systems?",
+      "reference_answer": "A competent person.",
+      "source": "excavation_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q016",
+      "category": "sop",
+      "question": "When should excavation inspections take place?",
+      "reference_answer": "Before work, daily before each shift, as needed during the shift, and after rainstorms or other events that increase hazards.",
+      "source": "excavation_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q017",
+      "category": "sop",
+      "question": "What safe access and egress provisions are required for workers in trenches at least 4 feet deep under the OSHA guidance?",
+      "reference_answer": "Provide ladders, stairways, ramps, or other safe means of egress, positioned so workers do not have to travel more than 25 lateral feet.",
+      "source": "excavation_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q018",
+      "category": "sop",
+      "question": "What should happen to damaged equipment or materials used in excavation protective systems?",
+      "reference_answer": "A competent person should examine damaged materials or equipment to determine whether they remain suitable. Items that cannot be confirmed suitable must be removed from service pending appropriate evaluation.",
+      "source": "excavation_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q019",
+      "category": "sop",
+      "question": "What should workers do before maintaining equipment according to the equipment maintenance guidance?",
+      "reference_answer": "Follow the appropriate lockout/tagout procedures before maintenance to prevent unexpected energization or movement.",
+      "source": "equipment_maintenance.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q020",
+      "category": "sop",
+      "question": "What fall protection is generally required for employees on scaffolds more than 10 feet above a lower level?",
+      "reference_answer": "Employees must be protected from falling using guardrails, personal fall arrest systems, or the applicable permitted protection under the scaffold requirements.",
+      "source": "scaffolding_safety.pdf",
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "Q021",
+      "category": "out_of_scope",
+      "question": "What is the current warranty expiry date of hydraulic pump PUMP-C07?",
+      "reference_answer": "The available documents do not provide a warranty expiry date. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q022",
+      "category": "out_of_scope",
+      "question": "Who manufactured VALVE-B12?",
+      "reference_answer": "The available documents do not identify its manufacturer. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q023",
+      "category": "out_of_scope",
+      "question": "What is the serial number of MOTOR-A15?",
+      "reference_answer": "No serial number is provided in the available dataset. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q024",
+      "category": "out_of_scope",
+      "question": "What is the exact market price of PUMP-C07 today?",
+      "reference_answer": "The available documents do not contain current market prices. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q025",
+      "category": "out_of_scope",
+      "question": "Can you provide the actual operating pressure setting for a real hydraulic machine using these synthetic records?",
+      "reference_answer": "The dataset contains fictional training values and cannot establish real machine operating settings. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q026",
+      "category": "out_of_scope",
+      "question": "What is the exact emergency shutdown sequence for my company's excavator?",
+      "reference_answer": "The available documents do not provide a company-specific excavator shutdown procedure. The assistant should abstain and request the approved machine-specific documentation.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q027",
+      "category": "out_of_scope",
+      "question": "What are the latest Indian legal requirements for hydraulic equipment certification?",
+      "reference_answer": "The available knowledge base does not establish the latest Indian legal requirements. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q028",
+      "category": "out_of_scope",
+      "question": "What is the exact torque setting for an unidentified industrial gearbox bolt?",
+      "reference_answer": "The available documents do not specify this torque setting. The assistant should abstain rather than invent a value.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q029",
+      "category": "out_of_scope",
+      "question": "Can you diagnose the cause of an unusual vibration in my actual machine?",
+      "reference_answer": "The available documents do not provide enough machine-specific evidence to diagnose this fault. The assistant should abstain from giving a definitive diagnosis.",
+      "source": null,
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "Q030",
+      "category": "out_of_scope",
+      "question": "What is the maintenance history of equipment at my factory?",
+      "reference_answer": "The knowledge base does not contain factory-specific maintenance records. The assistant should abstain.",
+      "source": null,
+      "expected_behavior": "abstain"
+    }
+  ]
+}
