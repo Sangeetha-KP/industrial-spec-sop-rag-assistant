@@ -25,6 +25,39 @@ This project addresses that problem by building a document-based question-answer
 
 **Important:** This is an educational and portfolio project. Its equipment specification CSV contains synthetic training data. It is not certified for real industrial operations or safety-critical decision-making.
 
+## System Architecture
+
+The Industrial Spec & SOP RAG Assistant follows a Retrieval-Augmented Generation (RAG) architecture that combines semantic vector search and keyword-based retrieval to generate evidence-grounded answers.
+
+```mermaid
+flowchart TD
+    A["PDF Manuals"] --> C["Document Ingestion"]
+    B["CSV Specifications"] --> C
+
+    C --> D["Text Extraction & Preprocessing"]
+    D --> E["Text Chunking"]
+    E --> F["Sentence Transformer Embeddings"]
+
+    F --> G["FAISS Vector Index"]
+    E --> H["BM25 Keyword Index"]
+
+    I["User Question"] --> J["Query Processing"]
+    J --> K["Hybrid Retrieval"]
+
+    G --> K
+    H --> K
+
+    K --> L["Reciprocal Rank Fusion"]
+    L --> M["Top-K Retrieved Evidence"]
+    M --> N["Grounded Prompt Construction"]
+    N --> O["Groq LLM"]
+    O --> P["Generated Answer"]
+    P --> Q["Citation Validation"]
+    Q --> R["Streamlit Chat Interface"]
+
+    M --> R
+
+
 ## Key Features
 
 - **Multi-format ingestion:** Supports PDF and CSV documents.
