@@ -2,39 +2,47 @@
 
 An AI-powered Retrieval-Augmented Generation (RAG) application that answers questions about industrial equipment specifications, maintenance information, and construction safety procedures using document-grounded evidence.
 
-The application combines **FAISS vector search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), and a Groq-powered LLM** to generate answers with source citations.
+The application combines **FAISS vector search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), Sentence Transformers, and a Groq-hosted LLM** to generate answers with source citations.
 
-Users can interact with the assistant through a Streamlit web interface.
+Users can interact with the assistant through an interactive Streamlit web interface.
 
 ---
 
 ## Project Overview
 
-Industrial technical information is often spread across PDF manuals, equipment specification sheets, and safety documents. Finding the right information manually can be time-consuming.
+Industrial technical information is often distributed across PDF manuals, equipment specification sheets, and safety documents. Finding relevant information manually can be time-consuming.
 
 This project addresses that problem by building a document-based question-answering assistant that:
 
 - Processes PDF manuals and CSV specification sheets.
-- Extracts document text and source metadata.
+- Extracts document text and preserves source metadata.
 - Splits documents into searchable chunks.
-- Uses hybrid retrieval to find relevant information.
-- Generates answers using retrieved evidence.
-- Validates citations against retrieved source metadata.
-- Abstains when sufficient evidence is unavailable.
-- Evaluates answer behaviour using a 30-question golden dataset.
+- Generates vector embeddings using Sentence Transformers.
+- Retrieves relevant information using FAISS and BM25.
+- Combines retrieval rankings using Reciprocal Rank Fusion.
+- Generates answers using retrieved evidence and a Groq-hosted LLM.
+- Validates generated citations against retrieved source metadata.
+- Supports abstention when sufficient evidence is unavailable.
+- Evaluates system behaviour using a 30-question golden dataset.
 
-**Important:** This is an educational and portfolio project. Its equipment specification CSV contains synthetic training data. It is not certified for real industrial operations or safety-critical decision-making.
+**Project purpose:** Educational, research, and AI/ML portfolio demonstration.
+
+> **Safety disclaimer:** The equipment specification CSV contains synthetic training examples. This application is not a certified industrial safety system and must not be used as the sole authority for real industrial operations.
+
+---
 
 ## System Architecture
 
-The Industrial Spec & SOP RAG Assistant follows a Retrieval-Augmented Generation (RAG) architecture that combines semantic vector search and keyword-based retrieval to generate evidence-grounded answers.
+The application follows a Retrieval-Augmented Generation architecture with separate document-processing and question-answering workflows.
+
+### Architecture Diagram
 
 ```mermaid
 flowchart TD
     A["PDF Manuals"] --> C["Document Ingestion"]
     B["CSV Specifications"] --> C
 
-    C --> D["Text Extraction & Preprocessing"]
+    C --> D["Text Extraction and Preprocessing"]
     D --> E["Text Chunking"]
     E --> F["Sentence Transformer Embeddings"]
 
@@ -42,101 +50,91 @@ flowchart TD
     E --> H["BM25 Keyword Index"]
 
     I["User Question"] --> J["Query Processing"]
-    J --> K["Hybrid Retrieval"]
 
+    J --> K["Hybrid Retrieval"]
     G --> K
     H --> K
 
     K --> L["Reciprocal Rank Fusion"]
     L --> M["Top-K Retrieved Evidence"]
+
     M --> N["Grounded Prompt Construction"]
     N --> O["Groq LLM"]
     O --> P["Generated Answer"]
+
     P --> Q["Citation Validation"]
     Q --> R["Streamlit Chat Interface"]
 
     M --> R
+```
 
+### How It Works
+
+1. **Document ingestion:** Loads PDF manuals and CSV equipment specifications.
+2. **Preprocessing:** Extracts text and preserves document metadata.
+3. **Chunking:** Divides extracted content into smaller searchable text segments.
+4. **Embeddings:** Converts text chunks into numerical vectors using Sentence Transformers.
+5. **FAISS retrieval:** Finds semantically similar document chunks.
+6. **BM25 retrieval:** Finds relevant information using keyword matching.
+7. **Hybrid retrieval:** Combines the retrieval results using Reciprocal Rank Fusion.
+8. **Answer generation:** Sends retrieved evidence and the user's question to the Groq LLM.
+9. **Citation validation:** Checks generated source references against retrieved evidence.
+10. **User interface:** Displays answers, citations, validation results, and retrieved evidence through Streamlit.
+
+---
 
 ## Key Features
 
-- **Multi-format ingestion:** Supports PDF and CSV documents.
-- **Document chunking:** Splits extracted content into manageable text chunks while retaining metadata.
-- **Semantic retrieval:** Uses Sentence Transformers embeddings and FAISS.
-- **Keyword retrieval:** Uses BM25 for exact terminology and part-number searches.
-- **Hybrid retrieval:** Combines vector and keyword rankings using Reciprocal Rank Fusion.
-- **Grounded generation:** Uses a Groq-hosted language model to answer from retrieved evidence.
+- **Multi-format document ingestion:** Supports PDF manuals and CSV specification sheets.
+- **Document preprocessing:** Extracts text while retaining source metadata.
+- **Text chunking:** Splits documents into manageable searchable segments.
+- **Semantic retrieval:** Uses Sentence Transformers and FAISS for similarity-based search.
+- **Keyword retrieval:** Uses BM25 for exact terminology and equipment part-number searches.
+- **Hybrid retrieval:** Combines semantic and keyword rankings using Reciprocal Rank Fusion.
+- **Grounded answer generation:** Uses a Groq-hosted LLM to generate responses from retrieved evidence.
 - **Citation validation:** Checks whether generated source references match retrieved document metadata.
 - **Abstention handling:** Supports responses when relevant evidence is unavailable.
-- **Interactive interface:** Provides a Streamlit chat application.
-- **Evaluation:** Uses a 30-question golden dataset and local semantic similarity scoring.
-- **Unit testing:** Includes mocked LLM tests that run without paid inference calls.
+- **Interactive interface:** Provides a Streamlit-based chat application.
+- **Evaluation:** Uses a golden dataset containing 30 evaluation questions.
+- **Unit testing:** Includes mocked tests that verify pipeline behaviour without making real LLM API calls.
 
-## System Architecture
+---
 
-```text
-                 USER QUESTION
-                       |
-                       v
-              STREAMLIT INTERFACE
-                       |
-                       v
-                 RAG PIPELINE
-                       |
-                       v
-              HYBRID RETRIEVAL
-                 /         \
-                /           \
-        FAISS VECTOR       BM25 KEYWORD
-           SEARCH             SEARCH
-                \           /
-                 \         /
-                       |
-                       v
-             RECIPROCAL RANK FUSION
-                       |
-                       v
-              RETRIEVED EVIDENCE
-                       |
-                       v
-                 GROQ LLM
-                       |
-                       v
-              GROUNDED ANSWER
-                       |
-                       v
-             CITATION VALIDATION
-                       |
-                       v
-             FINAL RESPONSE
-```
+## Application Preview
 
-### Document Processing Workflow
+### 1. Application Overview
 
-```text
-PDF Manuals + CSV Specifications
-               |
-               v
-       Document Ingestion
-               |
-               v
-       Text Extraction
-               |
-               v
-       Metadata Preservation
-               |
-               v
-        Text Chunking
-               |
-               v
-       Sentence Embeddings
-               |
-               v
-        FAISS + BM25
-               |
-               v
-       Hybrid Retrieval
-```
+The Streamlit interface provides an interactive way to explore industrial equipment specifications, maintenance information, and construction safety procedures.
+
+![Application Overview](screenshots/app_screenshot.png)
+
+### 2. Question and Generated Answer
+
+The assistant retrieves relevant equipment information and generates an evidence-grounded response with source citations.
+
+**Example question:** What is the inspection interval for VALVE-B12?
+
+The application returns the inspection interval from the synthetic equipment specification dataset and validates its source citation.
+
+![Question and Generated Answer](screenshots/question_answer.png)
+
+### 3. Retrieved Source Evidence
+
+The application displays supporting evidence from the knowledge base, including source document names, CSV row numbers, equipment details, and specification information.
+
+![Retrieved Source Evidence](screenshots/retrieved_evidence.png)
+
+### 4. Out-of-Scope Question Handling
+
+The assistant avoids generating unsupported answers when the requested information is unavailable in its knowledge base.
+
+**Example question:** Who won the FIFA World Cup in 2022?
+
+The application responds that it cannot determine the answer from the available documents.
+
+![Out-of-Scope Question Handling](screenshots/out_of_scope.png)
+
+---
 
 ## Technology Stack
 
@@ -145,16 +143,18 @@ PDF Manuals + CSV Specifications
 | Programming language | Python 3.12 |
 | User interface | Streamlit |
 | LLM provider | Groq |
-| LLM model used | openai/gpt-oss-120b |
+| LLM model | openai/gpt-oss-120b |
 | Embedding model | sentence-transformers/all-MiniLM-L6-v2 |
 | Vector search | FAISS |
 | Keyword retrieval | BM25 |
 | Ranking fusion | Reciprocal Rank Fusion |
 | PDF processing | PyMuPDF |
 | Data processing | Pandas |
-| Semantic comparison | Sentence Transformers |
+| Environment variables | python-dotenv |
 | Testing | Pytest |
-| Environment management | Python venv and python-dotenv |
+| Semantic comparison | Sentence Transformers |
+
+---
 
 ## Project Structure
 
@@ -164,15 +164,20 @@ industrial-spec-sop-rag-assistant/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── .env
 ├── .env.example
 ├── .gitignore
 │
 ├── data/
-│   ├── raw/
-│   │   ├── manuals/
-│   │   └── specifications/
-│   └── processed/
+│   └── raw/
+│       ├── manuals/
+│       │   ├── electrical_safety.pdf
+│       │   ├── equipment_maintenance.pdf
+│       │   ├── excavation_safety.pdf
+│       │   ├── hydraulic_system_reference.pdf
+│       │   └── scaffolding_safety.pdf
+│       │
+│       └── specifications/
+│           └── equipment_specs.csv
 │
 ├── eval/
 │   ├── golden_eval.json
@@ -180,8 +185,17 @@ industrial-spec-sop-rag-assistant/
 │   └── results/
 │       └── evaluation_results.csv
 │
+├── screenshots/
+│   ├── app_screenshot.png
+│   ├── question_answer.png
+│   ├── retrieved_evidence.png
+│   └── out_of_scope.png
+│
 ├── src/
+│   ├── config.py
+│   │
 │   ├── ingestion/
+│   │   ├── __init__.py
 │   │   ├── csv_loader.py
 │   │   ├── pdf_loader.py
 │   │   └── document_processor.py
@@ -202,86 +216,106 @@ industrial-spec-sop-rag-assistant/
 │   │   ├── llm_client.py
 │   │   └── rag_pipeline.py
 │   │
-│   ├── utils/
-│   │   └── citations.py
-│   │
-│   └── config.py
+│   └── utils/
+│       └── citations.py
 │
-├── tests/
-│   └── test_retrieval.py
-│
-└── vector_store/
+└── tests/
+    └── test_retrieval.py
 ```
+
+**Note:** `.env`, `.venv/`, `.pytest_cache/`, and generated `vector_store/` files are excluded from GitHub.
+
+---
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
-```bash
-git clone https://github.com/YOUR_USERNAME/industrial-spec-sop-rag-assistant.git
+```powershell
+git clone https://github.com/Sangeetha-KP/industrial-spec-sop-rag-assistant.git
 
 cd industrial-spec-sop-rag-assistant
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
-
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 Python 3.12 is recommended.
 
-Windows PowerShell:
-
 ```powershell
 py -3.12 -m venv .venv
+```
 
+Activate the environment:
+
+```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
+
+Upgrade pip:
 
 ```powershell
 python -m pip install --upgrade pip
+```
 
+Install project dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-### 4. Configure the Groq API key
+### 4. Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create your local `.env` file using the provided example:
 
-Add:
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and add your own Groq API key:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-Obtain an API key through the Groq developer console:
+Obtain an API key from:
 
 https://console.groq.com/
 
-Never commit your real `.env` file or API key to GitHub.
+**Important:**
+- Replace the placeholder with your own API key.
+- Never upload your real `.env` file to GitHub.
+- The current answer-generation pipeline uses Groq. A Gemini API key is not required for this workflow.
 
-### 5. Prepare the knowledge base
+---
 
-Place PDF manuals inside:
+## Knowledge Base
+
+The project includes PDF documents and a synthetic equipment specification CSV.
+
+### PDF Manuals
+
+Place additional PDF manuals inside:
 
 ```text
 data/raw/manuals/
 ```
 
-Place equipment CSV specifications inside:
+### Equipment Specifications
+
+Place equipment specification CSV files inside:
 
 ```text
 data/raw/specifications/
 ```
 
-The project includes a synthetic equipment specification dataset for demonstration and evaluation.
+The included synthetic equipment dataset contains demonstration examples for equipment such as VALVE-B12 and other sample components.
 
-Ensure the evaluation dataset is available at:
+These values are fictional training data and must not be treated as real equipment ratings.
 
-```text
-eval/golden_eval.json
-```
+---
 
 ## Running the Application
 
@@ -291,9 +325,13 @@ Start the Streamlit application:
 python -m streamlit run app.py
 ```
 
-Open the local application:
+Open the local application in your browser:
 
+```text
 http://localhost:8501
+```
+
+Streamlit may select another available port if the default port is already in use. Use the URL displayed in your terminal.
 
 ### Example Questions
 
@@ -305,48 +343,53 @@ Try asking:
 4. What safety precautions should be followed during excavation?
 5. What are the scaffold inspection requirements?
 
-The assistant retrieves relevant evidence and displays the generated answer with citation-validation information.
+The assistant retrieves relevant evidence and displays generated answers with citation-validation information.
+
+---
 
 ## Evaluation
 
-The project uses a golden evaluation dataset containing 30 questions:
+The project uses a golden evaluation dataset containing 30 questions divided into three categories.
 
-| Category | Questions |
+| Category | Number of Questions |
 |---|---:|
 | Equipment part-number lookups | 10 |
 | SOP and safety questions | 10 |
 | Out-of-scope questions | 10 |
 | **Total** | **30** |
 
-### Evaluation Results
+### Latest Evaluation Run
 
-Results from the completed evaluation run:
+The latest evaluation run reported the following results:
 
 | Metric | Result |
 |---|---:|
 | Total evaluation questions | 30 |
-| Answer/abstention behaviour accuracy | 100% (30/30) |
-| Answerable questions | 20 |
-| Citation validity | 90% (18/20) |
-| Expected-source coverage | 90% (18/20) |
-| Average semantic similarity | 0.5378 |
-| Semantic scores above 0.75 | 15% (3/20) |
-| Correct out-of-scope abstentions | 100% (10/10) |
+| Successful pipeline runs | 20 |
+| Answer/abstention behaviour accuracy | 66.67% (20/30) |
+| Citation validity | 85% (17/20) |
+| Expected-source coverage | 85% (17/20) |
+| Average semantic similarity | 0.5444 |
+| Semantic scores above threshold | 25% (5/20) |
+| Correct out-of-scope abstentions | 0% (0/10) |
 
-### Understanding the Results
+**Evaluation status:** The latest run identified an issue with out-of-scope abstention behaviour. Further debugging is required before treating these results as a reliable measure of the final system.
+
+### Understanding the Metrics
 
 - **Behaviour accuracy:** Measures whether the assistant answered or abstained as expected.
-- **Citation validity:** Measures whether citations match retrieved evidence.
-- **Expected-source coverage:** Measures whether the expected source was cited.
-- **Semantic similarity:** Measures embedding similarity between generated answers and reference answers.
+- **Citation validity:** Measures whether generated citations match retrieved evidence.
+- **Expected-source coverage:** Measures whether the expected source was included in the generated citations.
+- **Semantic similarity:** Measures embedding-based textual similarity between generated and reference answers.
+- **Correct abstentions:** Measures whether the assistant correctly abstains on questions outside the available knowledge base.
 
-Semantic similarity is not a direct measure of factual correctness. The current average score of 0.5378 indicates that answer similarity needs further improvement.
+Semantic similarity is not a direct measure of factual correctness. The current average score indicates that answer similarity needs further improvement.
 
-The evaluation also identified two answerable questions without valid citations. These should be investigated in future improvements.
+Citation metrics and semantic similarity should also be interpreted in the context of successfully processed answerable questions.
 
 ### Run Evaluation
 
-Evaluate two questions first:
+Run a small evaluation first:
 
 ```powershell
 python -m eval.run_evaluation --limit 2
@@ -358,60 +401,73 @@ Run the complete evaluation:
 python -m eval.run_evaluation
 ```
 
-The detailed results are saved to:
+Detailed evaluation results are saved to:
 
 ```text
 eval/results/evaluation_results.csv
 ```
 
-Semantic comparison uses the local Sentence Transformer model and does not require additional Groq calls.
+Semantic comparison uses the local Sentence Transformer model and does not require additional Groq calls for semantic scoring. The answer-generation pipeline does make Groq API calls for processed questions.
+
+---
 
 ## Unit Testing
 
-The project includes mocked unit tests to verify important components without making real LLM API requests.
+The project includes mocked tests to verify important pipeline behaviour without making real LLM API requests.
 
-Current tests cover:
+The current tests cover:
 
 - Valid citation detection.
-- Fabricated citation detection.
+- Invalid citation detection.
 - Empty evidence handling.
 - RAG pipeline integration with a mocked LLM.
 - RAG pipeline behaviour when no evidence is retrieved.
 
-Run:
+Run the tests:
 
 ```powershell
 python -m pytest tests/test_retrieval.py -v
 ```
 
-Latest verified result:
+**Latest previously verified test result:**
 
 ```text
 5 passed, 1 warning
 ```
 
-The warning concerns a deprecated `fitz` API and does not affect the test results.
+The warning concerned a deprecated `fitz` API and did not affect the test results.
+
+These tests validate the tested application and pipeline behaviour; they do not replace comprehensive testing of every retrieval component.
+
+---
 
 ## Limitations
 
 - Equipment specification values in the demonstration CSV are synthetic.
-- The source material includes US OSHA and NIOSH publications and should not be interpreted as a substitute for applicable Indian regulations.
+- The source material includes US OSHA and NIOSH publications and is not a substitute for applicable Indian regulations.
 - Citation validation checks source references, not complete factual correctness.
 - Semantic similarity does not guarantee numerical or technical accuracy.
-- Some answerable questions may fail to produce citations.
+- Some answerable questions may fail to produce valid citations.
+- The latest evaluation run identified an out-of-scope abstention issue that requires investigation.
 - The application depends on the availability and usage limits of the configured LLM API.
-- The current evaluation dataset contains only 30 questions and is not sufficient to establish production reliability.
+- The current evaluation dataset contains only 30 questions and is insufficient to establish production reliability.
+- The application is not certified for real-world industrial or safety-critical operations.
+
+---
 
 ## Future Improvements
 
 - Improve answer faithfulness and semantic answer matching.
-- Integrate RAGAS for deeper RAG evaluation.
+- Investigate and improve out-of-scope abstention behaviour.
 - Improve citation generation and PDF page-level source attribution.
-- Add more technical manuals and specification datasets.
+- Expand the golden evaluation dataset.
+- Integrate RAGAS for deeper RAG evaluation.
 - Introduce retrieval confidence and relevance thresholds.
 - Expand automated tests for individual retrieval components.
-- Improve Streamlit interface design and document filtering.
-- Add support for additional document formats.
+- Add more technical manuals and specification datasets.
+- Improve document filtering and Streamlit interface functionality.
+
+---
 
 ## Author
 
@@ -421,36 +477,14 @@ B.E. – Artificial Intelligence and Machine Learning
 
 Interested in Artificial Intelligence, Machine Learning, Generative AI, and building practical AI applications.
 
+---
+
 ## Disclaimer
 
-This project is developed for educational, research, and portfolio demonstration purposes. It is not a certified industrial safety system. Always consult approved equipment documentation, qualified personnel, applicable regulations, and site-specific safety procedures before making real-world operational decisions.
+This project is developed for educational, research, and portfolio demonstration purposes.
+
+It is not a certified industrial safety system. Always consult approved equipment documentation, qualified personnel, applicable regulations, and site-specific safety procedures before making real-world operational decisions.
 
 ---
 
 **Built with Python, FAISS, BM25, Sentence Transformers, Groq, and Streamlit.**
-
-## Application Preview
-
-![Industrial Spec & SOP RAG Assistant](screenshots/app_screenshot.png)
-
-### 2. Question and Generated Answer
-
-The assistant retrieves relevant equipment specifications and generates an evidence-grounded response with source citations.
-
-![Question and Generated Answer](screenshots/question_answer.png)
-
-**Example:** The assistant identifies a 30-day inspection interval for VALVE-B12 using the equipment specification dataset.
-
-### 3. Retrieved Source Evidence
-
-The application displays retrieved documents, including source names, CSV row numbers, equipment details, and supporting information used to generate the answer.
-
-![Retrieved Source Evidence](screenshots/retrieved_evidence.png)
-
-### 4. Out-of-Scope Question Handling
-
-The assistant avoids generating unsupported answers when a question cannot be answered using the available knowledge base.
-
-![Out-of-Scope Question Handling](screenshots/out_of_scope.png)
-
-**Example:** When asked about the FIFA World Cup, the assistant correctly responds that it cannot determine the answer from the available documents.
