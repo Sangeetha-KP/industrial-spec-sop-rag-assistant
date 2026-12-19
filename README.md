@@ -395,3 +395,29 @@ This project is developed for educational, research, and portfolio demonstration
 ---
 
 **Built with Python, FAISS, BM25, Sentence Transformers, Groq, and Streamlit.**
+
+## Application Preview
+
+![Industrial Spec & SOP RAG Assistant](screenshots/app_screenshot.png)
+
+### 2. Question and Generated Answer
+
+The assistant retrieves relevant equipment specifications and generates an evidence-grounded response with source citations.
+
+![Question and Generated Answer](screenshots/question_answer.png)
+
+**Example:** The assistant identifies a 30-day inspection interval for VALVE-B12 using the equipment specification dataset.
+
+### 3. Retrieved Source Evidence
+
+The application displays retrieved documents, including source names, CSV row numbers, equipment details, and supporting information used to generate the answer.
+
+![Retrieved Source Evidence](screenshots/retrieved_evidence.png)
+
+### 4. Out-of-Scope Question Handling
+
+The assistant avoids generating unsupported answers when a question cannot be answered using the available knowledge base.
+
+![Out-of-Scope Question Handling](screenshots/out_of_scope.png)
+
+**Example:** When asked about the FIFA World Cup, the assistant correctly responds that it cannot determine the answer from the available documents.
