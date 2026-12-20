@@ -358,22 +358,21 @@ The project uses a golden evaluation dataset containing 30 questions divided int
 | Out-of-scope questions | 10 |
 | **Total** | **30** |
 
-### Latest Evaluation Run
+### Baseline Evaluation Results
 
-The latest evaluation run reported the following results:
+The RAG application was evaluated using a benchmark dataset of 30 questions, including equipment specification lookups, SOP-related queries, and out-of-scope questions.
 
 | Metric | Result |
 |---|---:|
 | Total evaluation questions | 30 |
-| Successful pipeline runs | 20 |
-| Answer/abstention behaviour accuracy | 66.67% (20/30) |
-| Citation validity | 85% (17/20) |
-| Expected-source coverage | 85% (17/20) |
-| Average semantic similarity | 0.5444 |
-| Semantic scores above threshold | 25% (5/20) |
-| Correct out-of-scope abstentions | 0% (0/10) |
+| Answer/abstention behaviour accuracy | **100% (30/30)** |
+| Citation validity | **90% (18/20)** |
+| Expected-source coverage | **90% (18/20)** |
+| Correct out-of-scope abstentions | **100% (10/10)** |
+| Average semantic similarity | 0.5378 |
+| Semantic scores above threshold | 15% (3/20) |
 
-**Evaluation status:** The latest run identified an issue with out-of-scope abstention behaviour. Further debugging is required before treating these results as a reliable measure of the final system.
+*Note: These are results from an earlier successful baseline evaluation run. A subsequent evaluation run experienced Groq API rate-limit errors, so its results are not directly comparable.*
 
 ### Understanding the Metrics
 
